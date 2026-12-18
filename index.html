@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>PRISM SNAP — Tactile Orbital Timing Arcade</title>
+  <meta name="description" content="One-button orbital timing arcade puzzle. Snap glowing prism arcs in rhythm, chain Perfect combos into Fever 2x mode, and survive escalating speeds. Play instantly in desktop or mobile browser." />
+  <meta property="og:title" content="PRISM SNAP — Tactile Orbital Timing Arcade (HTML5)" />
+  <meta property="og:description" content="3 seconds to learn, endless flow to master. Original zero-dependency Canvas + WebAudio arcade game by PerryZ Studio." />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="hud-top">
+      <div class="brand-chip">
+        <span class="dot"></span>
+        <span class="title">PRISM SNAP</span>
+      </div>
+      <div class="metrics">
+        <div class="stat">
+          <span class="lbl">SCORE</span>
+          <span id="uiScore" class="val">0</span>
+        </div>
+        <div class="stat">
+          <span class="lbl">BEST</span>
+          <span id="uiBest" class="val accent">0</span>
+        </div>
+        <div class="stat">
+          <span class="lbl">COMBO</span>
+          <span id="uiCombo" class="val">×1</span>
+        </div>
+      </div>
+      <div class="controls">
+        <div id="uiShields" class="shields" aria-label="Shields remaining"></div>
+        <button id="btnMute" class="icon-btn" type="button" aria-label="Toggle sound (M)" title="Sound (M)">SFX ON</button>
+        <button id="btnPause" class="icon-btn" type="button" aria-label="Pause game (P)" title="Pause (P)">PAUSE</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="gameCanvas" aria-label="Prism Snap arcade playfield"></canvas>
+
+      <div id="overlayStart" class="overlay visible">
+        <div class="card">
+          <div class="kicker">ONE-BUTTON ORBITAL ARCADE</div>
+          <h1>PRISM <span>SNAP</span></h1>
+          <p class="desc">Tap, click, or press <kbd>SPACE</kbd> when the golden orb enters a glowing prism arc. Hit the bright center for <strong>PERFECT</strong> combos and <strong>2× FEVER</strong>.</p>
+          <div class="legend">
+            <div><span class="swatch s-perfect"></span>Center = Perfect (+25×)</div>
+            <div><span class="swatch s-shard"></span>Diamond = +100 &amp; +1 Shield</div>
+            <div><span class="swatch s-fever"></span>5 Perfects = 2× Fever Mode</div>
+          </div>
+          <button id="btnPlay" class="cta-btn" type="button">PLAY NOW</button>
+          <div class="hint">Desktop: SPACE / Click · Mobile: Tap Anywhere</div>
+        </div>
+      </div>
+
+      <div id="overlayPause" class="overlay">
+        <div class="card compact">
+          <div class="kicker">GAME PAUSED</div>
+          <h2>Take a Breath</h2>
+          <p class="desc">Press <kbd>P</kbd>, <kbd>SPACE</kbd>, or tap below to jump right back into orbit.</p>
+          <button id="btnResume" class="cta-btn" type="button">RESUME</button>
+        </div>
+      </div>
+
+      <div id="overlayOver" class="overlay">
+        <div class="card">
+          <div class="kicker">ORBIT BROKEN</div>
+          <h2 id="overTitle">Run Complete</h2>
+          <div class="summary-grid">
+            <div class="s-box">
+              <span class="lbl">FINAL SCORE</span>
+              <span id="overScore" class="big">0</span>
+            </div>
+            <div class="s-box">
+              <span class="lbl">BEST SCORE</span>
+              <span id="overBest" class="big accent">0</span>
+            </div>
+            <div class="s-box">
+              <span class="lbl">MAX COMBO</span>
+              <span id="overCombo" class="big">0</span>
+            </div>
+            <div class="s-box">
+              <span class="lbl">ACCURACY</span>
+              <span id="overAcc" class="big">0%</span>
+            </div>
+          </div>
+          <button id="btnRestart" class="cta-btn" type="button">PLAY AGAIN</button>
+          <div class="hint">Instant Restart: Press SPACE or Tap</div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="hud-foot">
+      <span><kbd>SPACE</kbd> / Click / Tap to Snap</span>
+      <span><kbd>P</kbd> Pause · <kbd>M</kbd> Mute · PerryZ Studio</span>
+    </footer>
+  </div>
+
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
