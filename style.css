@@ -349,6 +349,10 @@ kbd {
   flex-shrink: 0;
 }
 
+.foot-mobile {
+  display: none;
+}
+
 @media (max-width: 640px) {
   .hud-top {
     padding: 10px 12px;
@@ -377,7 +381,14 @@ kbd {
     font-size: 32px;
   }
   .hud-foot {
-    padding: 7px 12px;
-    font-size: 10px;
+    justify-content: center;
+    padding: 9px 12px;
+    font-size: 11px;
+  }
+  .foot-desktop {
+    display: none;
+  }
+  .foot-mobile {
+    display: inline;
   }
 }

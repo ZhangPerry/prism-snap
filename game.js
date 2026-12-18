@@ -145,10 +145,12 @@ function spawnBurst(x, y, color, count = 18) {
   }
 }
 
-function addPopup(text, color, yOffset = -12) {
+function addPopup(text, color, yOffset = 0) {
+  // Always float cleanly ABOVE the entire outer orbit ring so it NEVER collides with center core HUD
+  const baseY = Math.max(36, state.cy - state.ringR - 46 + yOffset);
   state.popups.push({
     x: state.cx,
-    y: state.cy + yOffset,
+    y: baseY,
     text,
     color,
     life: 0.85,
@@ -432,15 +434,15 @@ function draw() {
   ctx.textBaseline = "middle";
   ctx.fillStyle = state.fever ? "#fbbf24" : "#94a3b8";
   ctx.font = `700 11px ui-monospace, monospace`;
-  ctx.fillText(state.fever ? "FEVER 2×" : `LEVEL ${state.level}`, state.cx, state.cy - 18);
+  ctx.fillText(state.fever ? "FEVER 2×" : `LEVEL ${state.level}`, state.cx, state.cy - 24);
 
   ctx.fillStyle = "#f8fafc";
   ctx.font = `800 ${Math.round(Math.max(26, state.ringR * 0.24))}px ui-monospace, monospace`;
-  ctx.fillText(String(state.score), state.cx, state.cy + 8);
+  ctx.fillText(String(state.score), state.cx, state.cy + 5);
 
-  ctx.fillStyle = "rgba(148, 163, 184, 0.7)";
-  ctx.font = `700 13px sans-serif`;
-  ctx.fillText(state.orbDir > 0 ? "↻" : "↺", state.cx, state.cy + 36);
+  ctx.fillStyle = "rgba(148, 163, 184, 0.72)";
+  ctx.font = `700 14px sans-serif`;
+  ctx.fillText(state.orbDir > 0 ? "↻" : "↺", state.cx, state.cy + 40);
 
   // Motion trail behind orb
   for (const t of state.trail) {
